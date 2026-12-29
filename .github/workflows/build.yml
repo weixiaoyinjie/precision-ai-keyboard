@@ -12,6 +12,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract Source ZIP
+        shell: bash
+        run: |
+          mkdir -p extracted
+          unzip -o precision-ai-keyboard-v1.1.zip -d extracted
+          find extracted -maxdepth 3 -type f
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -30,7 +37,7 @@ jobs:
           if [ -d "$ANDROID_HOME/platforms/android-35" ] && [ -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
             echo "Android SDK ready"
           else
-            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+            SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f -print -quit)
             test -n "$SDKMANAGER"
             yes | "$SDKMANAGER" --licenses || true
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
@@ -39,12 +46,10 @@ jobs:
       - name: Find Gradle Project
         shell: bash
         run: |
-          SETTINGS=$(find "$GITHUB_WORKSPACE" -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print -quit)
+          SETTINGS=$(find "$GITHUB_WORKSPACE/extracted" -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print -quit)
 
           if [ -z "$SETTINGS" ]; then
             echo "Gradle project not found"
-            ls -la
-            find . -maxdepth 4 -type f
             exit 1
           fi
 
