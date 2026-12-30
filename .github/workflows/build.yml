@@ -1,4 +1,4 @@
-name: Build AI Keyboard V1.3
+name: Build AI Keyboard V1.4
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
       - name: Extract Source ZIP
         run: |
           mkdir -p extracted
-          unzip -o precision-ai-keyboard-v1.3.zip -d extracted
+          unzip -o precision-ai-keyboard-v1.4.zip -d extracted
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -62,12 +62,12 @@ jobs:
           APK="$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           unzip -t "$APK"
-          cp "$APK" "$GITHUB_WORKSPACE/output/Precision-AI-Keyboard-V1.3.apk"
+          cp "$APK" "$GITHUB_WORKSPACE/output/Precision-AI-Keyboard-V1.4.apk"
           ls -lh "$GITHUB_WORKSPACE/output"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: INSTALL-AI-KEYBOARD-V1.3
-          path: output/Precision-AI-Keyboard-V1.3.apk
+          name: INSTALL-AI-KEYBOARD-V1.4
+          path: output/Precision-AI-Keyboard-V1.4.apk
           if-no-files-found: error
